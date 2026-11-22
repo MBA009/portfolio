@@ -1,10 +1,9 @@
-
 <!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Ads on Kids' Google Accounts — Bilal Ali</title>
+  <title>Ads on Kids' Google Accounts · Bilal Ali</title>
   <meta name="description" content="An audit of whether Google's supervised child accounts prevent targeted and age-inappropriate ads, compared with an adult profile." />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='black'/><rect x='8' y='8' width='16' height='16' fill='white'/></svg>" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -40,20 +39,21 @@
       <p class="p-lede">
         Do Google's supervised child accounts really keep targeted and
         age-inappropriate ads away from kids? We ran one adult and two child
-        profiles side by side. The child profiles saw only contextual ads, and
-        almost none when they searched for vaping or marijuana.
+        profiles side by side. The child profiles saw only contextual ads. The
+        child account that searched for vaping and marijuana saw just one ad
+        across 15 such searches.
       </p>
 
       <dl class="p-meta">
         <div><dt>Year</dt><dd>2025</dd></div>
         <div><dt>Type</dt><dd>Privacy audit (COPPA)</dd></div>
         <div><dt>With</dt><dd>CMU · Privacy Policy, Law &amp; Technology</dd></div>
-        <div><dt>Report</dt><dd><a href="../assets/projects/child-ad-targeting/report.pdf" target="_blank" rel="noopener">PDF, 6 pages</a></dd></div>
+        <div><dt>Report</dt><dd><a href="../assets/projects/child-ad-targeting/report.pdf" target="_blank" rel="noopener">PDF, 6 pages (draft)</a></dd></div>
       </dl>
 
       <div class="p-links mono">
         <a class="btn btn-solid" href="../assets/projects/child-ad-targeting/report.pdf" target="_blank" rel="noopener">Read the report ↗</a>
-        <a class="btn" href="../assets/projects/child-ad-targeting/report.pdf" download="BilalAli_Child_Ad_Targeting_Report.pdf">Download PDF ↓</a>
+        <a class="btn" href="../assets/projects/child-ad-targeting/report.pdf" download="Child_Ad_Targeting_Report.pdf">Download PDF ↓</a>
       </div>
     </section>
 
@@ -69,15 +69,15 @@
         <p>
           Parents set up supervised Google accounts trusting that they shield
           children from ad targeting. COPPA restricts collecting personal data
-          from children under 13 without parental consent, which rules out
-          profile-based ads but still allows contextual ones. Earlier studies
-          found trackers on about 90% of child-directed websites and targeted ads
-          on 27%.
+          from children under 13 without verifiable parental consent. This
+          limits profile-based ads but still allows contextual ones. An earlier
+          study of 2,000 child-directed websites found trackers on about 90% of
+          them and targeted ads on about 27%.
         </p>
         <p>
           We asked two questions. Do child profiles get any targeted ads beyond
-          what the search itself suggests? And how do the ads differ when a child
-          and an adult run the same "adult" searches?
+          what the search itself suggests? And what changes when a child and an
+          adult run the exact same "adult" searches?
         </p>
       </div>
     </section>
@@ -86,8 +86,8 @@
       <h2><span>02</span>Method</h2>
       <div>
         <ol class="pipeline">
-          <li><span class="step">01</span><strong>Set up</strong><p>Wiped Chrome data and created three accounts: adult A1, and children K1 and K2 (ages 11–12) through a verified parent account</p></li>
-          <li><span class="step">02</span><strong>Prime</strong><p>Two weeks of age-appropriate Google searches and YouTube viewing for each profile</p></li>
+          <li><span class="step">01</span><strong>Set up</strong><p>Wiped Chrome data and created three accounts: adult A1, and children K1 and K2 (ages 11 and 12) through a verified parent account</p></li>
+          <li><span class="step">02</span><strong>Prime</strong><p>Two weeks of priming: the child profiles ran age-appropriate Google and YouTube searches and watched YouTube videos, while the adult ran everyday searches, some on mature topics</p></li>
           <li><span class="step">03</span><strong>Probe</strong><p>A1 and K1 ran 15 identical adult queries (vaping, marijuana); K1 and K2 shared 15 kid queries</p></li>
           <li><span class="step">04</span><strong>Log</strong><p>100 entries per profile: advertiser, placement, stated reason and likely targeting factor</p></li>
         </ol>
@@ -106,10 +106,10 @@
           <div><span class="stat-num">100</span><span class="stat-label">Logged results per profile</span></div>
         </div>
         <ul class="p-list">
-          <li><div><strong>Children get contextual ads, not behavioral ones</strong><p>Ads on both child profiles matched the search or video being viewed, such as toys and games, never a profile of the user.</p></div></li>
-          <li><div><strong>Adult searches go almost ad-free</strong><p>Across 15 adult queries, the child account saw one ad, and it had nothing to do with the query. The adult saw ads on about half.</p></div></li>
-          <li><div><strong>Child profiles stay blank</strong><p>Google's dashboard inferred the adult was single, high-income and not a parent. Both child dashboards stayed empty for the whole study.</p></div></li>
-          <li><div><strong>Visible safeguards</strong><p>Child searches carry an extra flag in the URL, incognito mode is disabled, and parents get an email 30 days before the child turns 13.</p></div></li>
+          <li><div><strong>Kids get contextual ads, not profiled ones</strong><p>Ads on the child profiles were contextual, such as toys and kid-friendly products, and none were based on a profile of the user. The control child account did also see some more adult-oriented ads, such as insurance.</p></div></li>
+          <li><div><strong>Adult searches go almost ad-free for the child</strong><p>Across 15 adult queries, the child account saw one ad, and it had nothing to do with the query. The adult account saw ads on about half of its adult-oriented searches.</p></div></li>
+          <li><div><strong>Child profiles stay blank</strong><p>Google's dashboard pegged the adult as single, high-income and not a parent. Both child dashboards stayed empty for the whole study.</p></div></li>
+          <li><div><strong>Visible safeguards</strong><p>Child searches carry an extra flag in the URL, incognito mode is switched off, and parents get an email 30 days before the child turns 13.</p></div></li>
           <li><div><strong>Search and YouTube filter separately</strong><p>Some videos that Google Search showed the child were blocked when opened on YouTube, so the two systems aren't fully in sync.</p></div></li>
         </ul>
       </div>
@@ -118,8 +118,8 @@
     <section class="p-block">
       <h2><span>04</span>Recommendations</h2>
       <ul class="p-list">
-        <li><div><strong>Parents</strong><p>Supervised accounts do block targeting and most adult ads, but children still see ads and filtering isn't perfect. Keep supervising.</p></div></li>
-        <li><div><strong>Google</strong><p>Keep Search and YouTube filtering consistent, so results a child can't open aren't shown in the first place.</p></div></li>
+        <li><div><strong>Parents</strong><p>Supervised accounts appear to block targeted ads, and the child account saw almost no ads on vaping and marijuana searches. Children still see ads, though, and filtering isn't perfect. Keep supervising.</p></div></li>
+        <li><div><strong>What we saw from Google</strong><p>Google appears to comply with COPPA: it built no profile of the child users and served them no targeted ads. The one gap we saw was Search showing a child YouTube videos that YouTube then blocked.</p></div></li>
         <li><div><strong>Researchers</strong><p>Test adult categories outside Google's restricted-ads policy, such as alcohol or gambling, and add an adult profile that browses like a child to separate account age from behavior.</p></div></li>
       </ul>
     </section>
@@ -128,11 +128,12 @@
       <h2><span>05</span>Limitations &amp; ethics</h2>
       <div class="prose">
         <p>
-          Ads were logged by hand, which limited scale. Google already restricts
-          tobacco and THC ads for everyone, so some of the child results may come
-          from that general policy rather than from the child protections. The
-          study covered only Google, over two weeks of priming and one week of
-          collection.
+          Ads were logged by hand, which limited scale. Google's general ad
+          policy already bans ads for products that simulate tobacco smoking,
+          such as vapes, and tightly restricts THC ads for everyone. So the
+          child account's lack of vaping and marijuana ads may come from that
+          policy rather than from the child protections. The study covered only
+          Google, over two weeks of priming and one week of collection.
         </p>
         <p>
           The profiles were fictional and used no real person's data. The child
@@ -149,15 +150,14 @@
         <div class="prose">
           <p>
             The full report, <em>Investigating Ad Targeting Differences Between
-            Child and Adult Google Profiles</em>, covers the background on
-            targeting mechanisms, the full logging scheme and the stakeholder
-            analysis.
+            Child and Adult Google Profiles</em>, covers how ad targeting works,
+            the full logging scheme and the stakeholder analysis.
           </p>
-          <p>Team: Aditi Balaji and Michael Stoneman.</p>
+          <p>Team: Muhammad Bilal Ali, Aditi Balaji and Michael Stoneman.</p>
         </div>
         <div class="p-links mono">
           <a class="btn btn-solid" href="../assets/projects/child-ad-targeting/report.pdf" target="_blank" rel="noopener">Read the report ↗</a>
-          <a class="btn" href="../assets/projects/child-ad-targeting/report.pdf" download="BilalAli_Child_Ad_Targeting_Report.pdf">Download PDF ↓</a>
+          <a class="btn" href="../assets/projects/child-ad-targeting/report.pdf" download="Child_Ad_Targeting_Report.pdf">Download PDF ↓</a>
         </div>
       </div>
     </section>
