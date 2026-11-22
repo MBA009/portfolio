@@ -37,15 +37,16 @@
       <p class="eyebrow mono">Project 003 / 010</p>
       <h1 class="p-title">MARQUEE</h1>
       <p class="p-lede">
-        Type in a movie title and MARQUEE predicts its worldwide box-office
-        gross. It scrapes its own features from five public sources, so it
-        needs no API keys.
+        Type in a movie title and MARQUEE guesses how much it will make
+        worldwide, with a range and the reasons behind the number. It finds
+        its own inputs from three public sources, so you don't need a single
+        API key to run it.
       </p>
 
       <dl class="p-meta">
         <div><dt>Year</dt><dd>2026</dd></div>
         <div><dt>Type</dt><dd>Machine learning</dd></div>
-        <div><dt>Built with</dt><dd>Python, scikit-learn, FastAPI</dd></div>
+        <div><dt>Built with</dt><dd>Python, XGBoost, FastAPI</dd></div>
         <div><dt>Source</dt><dd><a href="https://github.com/MBA009/MARQUEE" target="_blank" rel="noopener">MBA009/MARQUEE</a></dd></div>
       </dl>
 
@@ -65,23 +66,26 @@
       <div>
         <div class="prose">
           <p>
-            MARQUEE is an end-to-end ML system: a scraper, a model and a web UI.
-            You enter a title, review the features it found and fill in anything
-            missing, then run the prediction to get an estimated gross, a
-            confidence interval and a chart of which features pushed the number
-            up or down.
+            MARQUEE is a full ML system in one box: a scraper, a model and a web
+            app. Enter a title, pick the right film if a few share the name,
+            check the details it found and fill in any gaps. You get an
+            estimated gross, an 80% range for that specific film, and a chart of
+            what pushed the number up or down. For films already out, it shows
+            the real gross next to the guess.
           </p>
           <p>
-            The model is a gradient-boosted regressor (500 trees, depth 4)
-            trained on a log-transformed target. It is currently trained on
-            6,000 synthetic films.
+            Under the hood is XGBoost (800 trees, depth 5) predicting the log of
+            the gross. It learned from 4,393 real films released between 1990
+            and 2026: 2,687 from the Kaggle TMDB 5000 set and 1,706 from the
+            TMDB API. It only uses 9 features that are known before a film
+            comes out.
           </p>
         </div>
         <div class="stats">
-          <div><span class="stat-num">15</span><span class="stat-label">Model features</span></div>
-          <div><span class="stat-num">5</span><span class="stat-label">Data sources</span></div>
-          <div><span class="stat-num">0.66</span><span class="stat-label">R² (approx.)</span></div>
-          <div><span class="stat-num">39%</span><span class="stat-label">Median abs. % error</span></div>
+          <div><span class="stat-num">9</span><span class="stat-label">Pre-release features</span></div>
+          <div><span class="stat-num">4,393</span><span class="stat-label">Training films</span></div>
+          <div><span class="stat-num">0.51</span><span class="stat-label">Held-out R² (2023 to 2026)</span></div>
+          <div><span class="stat-num">53%</span><span class="stat-label">Within 2× of actual</span></div>
         </div>
       </div>
     </section>
@@ -90,45 +94,70 @@
       <h2><span>02</span>How it works</h2>
       <div>
         <ol class="pipeline">
-          <li><span class="step">01</span><strong>Search</strong><p>Enter a movie title in the browser</p></li>
-          <li><span class="step">02</span><strong>Scrape</strong><p>Five public sources, no API keys</p></li>
-          <li><span class="step">03</span><strong>Review</strong><p>Check the values; gaps are flagged as estimated</p></li>
-          <li><span class="step">04</span><strong>Predict</strong><p>Gradient boosting on 15 features</p></li>
-          <li><span class="step">05</span><strong>Explain</strong><p>Gross, confidence interval and feature contributions</p></li>
+          <li><span class="step">01</span><strong>Search</strong><p>Enter a title, then pick the film if several match</p></li>
+          <li><span class="step">02</span><strong>Scrape</strong><p>Wikipedia, Wikidata and The Numbers, no API keys</p></li>
+          <li><span class="step">03</span><strong>Review</strong><p>Check the values; anything missing is flagged as estimated</p></li>
+          <li><span class="step">04</span><strong>Predict</strong><p>XGBoost on 9 pre-release features, with budgets in 2024 dollars</p></li>
+          <li><span class="step">05</span><strong>Explain</strong><p>The gross, an 80% range for that film, and SHAP feature effects</p></li>
         </ol>
       </div>
     </section>
 
     <section class="p-block">
-      <h2><span>03</span>Data sources</h2>
-      <div class="tbl-wrap">
-        <table class="tbl">
-          <thead><tr><th>Source</th><th>What it provides</th></tr></thead>
-          <tbody>
-            <tr><td>Wikipedia API</td><td>Budget, gross, runtime, genre, director, cast, MPAA rating, release date, franchise or sequel</td></tr>
-            <tr><td>The Numbers</td><td>Budget cross-check and opening screen count</td></tr>
-            <tr><td>Metacritic</td><td>Metascore, used as a proxy for critic reception</td></tr>
-            <tr><td>YouTube</td><td>Official trailer view count, used to estimate social buzz</td></tr>
-            <tr><td>Filmographies</td><td>Historical average gross for the director and lead actors</td></tr>
-          </tbody>
-        </table>
+      <h2><span>03</span>Evaluation</h2>
+      <div>
+        <ul class="p-list">
+          <li><div><strong>No peeking at the answer</strong><p>Three features (trailer views, social sentiment and critic score) were built from data measured after release, so they leaked the answer. Cutting them, plus three noise features and one that never changed, dropped held-out R² from about 0.65 to 0.51. The lower number is the honest one.</p></div></li>
+          <li><div><strong>Tested on the future</strong><p>The model trains on older films and is graded on the newest ones (2023 to 2026), which is exactly how it gets used. The pandemic years 2020 and 2021 are never used for testing.</p></div></li>
+          <li><div><strong>Same math in training and in the app</strong><p>Budgets are converted to 2024 dollars with BLS CPI figures. Director and lead-actor scores share one definition: the average gross of that person's last 5 films before this one.</p></div></li>
+          <li><div><strong>A range for every film</strong><p>A second model predicts each film's 10th and 90th percentile, calibrated on held-out years (conformalized quantile regression). On test films the ranges catch 84.9%, so they play it slightly safe.</p></div></li>
+        </ul>
+        <div class="tbl-wrap">
+          <table class="tbl">
+            <thead><tr><th>Set</th><th>Years</th><th>Films</th><th>Used for</th></tr></thead>
+            <tbody>
+              <tr><td>Training</td><td>1990 to 2022</td><td>3,783</td><td>Fitting the model</td></tr>
+              <tr><td>Test</td><td>2023 to 2026</td><td>610</td><td>R² 0.51, median error 59%, 53% within 2×, range coverage 84.9%</td></tr>
+            </tbody>
+          </table>
+        </div>
       </div>
     </section>
 
     <section class="p-block">
-      <h2><span>04</span>Robustness</h2>
+      <h2><span>04</span>Data sources</h2>
+      <div>
+        <div class="tbl-wrap">
+          <table class="tbl">
+            <thead><tr><th>Source</th><th>What it provides</th></tr></thead>
+            <tbody>
+              <tr><td>Wikipedia MediaWiki API</td><td>Budget, actual gross, runtime, genre, director, cast, release date, franchise or sequel</td></tr>
+              <tr><td>Wikidata SPARQL</td><td>Film search for the picker; director and lead-actor film history with box office</td></tr>
+              <tr><td>The Numbers</td><td>Budget, only when Wikipedia has none</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="prose">
+          <p>Metacritic and YouTube were dropped when critic scores and trailer views were removed from the model.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="p-block">
+      <h2><span>05</span>Robustness</h2>
       <ul class="p-list">
         <li><div><strong>Fails soft</strong><p>Every field is scraped independently, so one broken source never fails a search.</p></div></li>
-        <li><div><strong>Polite scraping</strong><p>Each request gets two retries with back-off delays.</p></div></li>
+        <li><div><strong>Polite scraping</strong><p>Each request gets up to 3 tries with back-off. If a site asks the scraper to wait a long time, it skips that site and tells you which fields may be missing.</p></div></li>
+        <li><div><strong>Cached lookups</strong><p>Wikipedia and Wikidata results are cached for 7 days, so searching the same film again makes no requests at all.</p></div></li>
         <li><div><strong>Always predicts</strong><p>Missing features are median-imputed and marked "ESTIMATED" in the UI.</p></div></li>
         <li><div><strong>Fast restarts</strong><p>The first launch trains the model in about 15 seconds; later starts load the cached bundle.</p></div></li>
       </ul>
     </section>
 
     <section class="p-block">
-      <h2><span>05</span>Stack</h2>
+      <h2><span>06</span>Stack</h2>
       <ul class="chips">
-        <li>Python</li><li>scikit-learn</li><li>FastAPI</li><li>Web scraping</li><li>MediaWiki API</li><li>HTML / JS</li>
+        <li>Python</li><li>XGBoost</li><li>scikit-learn</li><li>pandas</li><li>SHAP values</li><li>FastAPI</li><li>Web scraping</li><li>MediaWiki API</li><li>Wikidata SPARQL</li><li>HTML / JS</li>
       </ul>
     </section>
 
