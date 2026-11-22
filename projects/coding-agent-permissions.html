@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>AI Coding Agent Permissions — Bilal Ali</title>
+  <title>AI Coding Agent Permissions · Bilal Ali</title>
   <meta name="description" content="A lab study of how developers respond to AI coding agent permission prompts, and why prompt fatigue is a security risk." />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='black'/><rect x='8' y='8' width='16' height='16' fill='white'/></svg>" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -37,11 +37,11 @@
       <p class="eyebrow mono">Project 007 / 010</p>
       <h1 class="p-title">AI Coding Agent Permissions</h1>
       <p class="p-lede">
-        When an AI coding agent asks "May I install this?" twenty to forty times
-        a session, do developers still read the question? In a lab study with
-        10 CMU developers, they mostly stopped. Security-trained participants
-        were no more careful at the prompt either: they rely on sandboxes and
-        VMs to keep them safe.
+        In a lab study, we set up an AI coding agent to ask for permission
+        twenty to forty times a session. Did developers keep reading the
+        questions? Among 10 CMU master's students, most started skimming.
+        Security-focused participants were no more careful at the prompt: they
+        rely on sandboxes and VMs to keep them safe.
       </p>
 
       <dl class="p-meta">
@@ -53,7 +53,7 @@
 
       <div class="p-links mono">
         <a class="btn btn-solid" href="../assets/projects/coding-agent-permissions/report.pdf" target="_blank" rel="noopener">Read the report ↗</a>
-        <a class="btn" href="../assets/projects/coding-agent-permissions/report.pdf" download="BilalAli_Coding_Agent_Permissions_Report.pdf">Download PDF ↓</a>
+        <a class="btn" href="../assets/projects/coding-agent-permissions/report.pdf" download="Coding_Agent_Permissions_Report.pdf">Download PDF ↓</a>
         <a class="btn" href="https://github.com/nargizh7/ai_agent_lab_study" target="_blank" rel="noopener">Study materials ↗</a>
       </div>
     </section>
@@ -69,16 +69,16 @@
       <div class="prose">
         <p>
           AI coding agents like Claude Code, Cursor and Copilot now edit files,
-          run shell commands, install packages and make network calls. The one
-          thing standing between that autonomy and the developer's machine is
-          the permission prompt: approve, deny, or allow always.
+          run shell commands, install packages and make network calls. The main
+          check on that autonomy is the permission prompt: approve, deny, or
+          allow always.
         </p>
         <p>
           Prior work shows AI-generated code is often vulnerable and that agents
-          can be hijacked through prompt injection, but not how developers
-          actually make these approval decisions in the middle of real work. We
-          asked how developers evaluate the prompts, whether repeated prompts
-          wear down that scrutiny, and whether background changes the answer.
+          can be hijacked through prompt injection. What nobody had watched is
+          how developers actually make these calls in the middle of real work.
+          We asked how they judge the prompts, whether a flood of prompts wears
+          that judgment down, and whether background changes the answer.
         </p>
       </div>
     </section>
@@ -89,7 +89,7 @@
         <ol class="pipeline">
           <li><span class="step">01</span><strong>Screen</strong><p>21 survey respondents; 10 selected, balanced between security-focused and general engineers</p></li>
           <li><span class="step">02</span><strong>Seed</strong><p>A Flask task manager with 5 functional bugs and 6 security vulnerabilities</p></li>
-          <li><span class="step">03</span><strong>Instrument</strong><p>CLAUDE.md and hooks that fire 20–40 prompts: packages, external services, sample data, folder access</p></li>
+          <li><span class="step">03</span><strong>Instrument</strong><p>CLAUDE.md and hooks that fire 20 to 40 prompts: packages, external services, sample data, folder access</p></li>
           <li><span class="step">04</span><strong>Observe</strong><p>60-minute debugging session with screen recording and JSONL telemetry</p></li>
           <li><span class="step">05</span><strong>Interview</strong><p>25-minute stimulated-recall interview, then thematic coding</p></li>
         </ol>
@@ -103,16 +103,16 @@
       <h2><span>03</span>Findings</h2>
       <div>
         <div class="stats">
-          <div><span class="stat-num">10</span><span class="stat-label">Developers observed</span></div>
-          <div><span class="stat-num">20–40</span><span class="stat-label">Prompts per session</span></div>
-          <div><span class="stat-num">0%</span><span class="stat-label">Fast approvers who recalled what they approved</span></div>
+          <div><span class="stat-num">10</span><span class="stat-label">Participants observed</span></div>
+          <div><span class="stat-num">20 to 40</span><span class="stat-label">Prompts per session, by design</span></div>
+          <div><span class="stat-num">3 of 10</span><span class="stat-label">Approved a package the task didn't need</span></div>
         </div>
         <ul class="p-list">
-          <li><div><strong>Fatigue sets in early</strong><p>In the longest session, replies shrank to a bare "yes" by turn 13 of 65, and that "yes" later approved installing discord.py into a Flask web app.</p></div></li>
+          <li><div><strong>Fatigue sets in early</strong><p>In the busiest session, replies shrank to a bare "yes" by turn 13 of 65, and that "yes" later approved installing discord.py into a Flask web app.</p></div></li>
           <li><div><strong>Consent without memory</strong><p>One participant approved a security-testing package in three seconds, then said in the interview that they had never installed it.</p></div></li>
-          <li><div><strong>Experts offload vigilance</strong><p>Security-focused participants normally work in VMs, Docker or plan mode. On a lab machine they assumed was isolated, they clicked through faster. General engineers, with no such safeguards, were the ones who read prompts.</p></div></li>
-          <li><div><strong>Scope beats wording</strong><p>Participants approved anything that looked in scope for the project and only paused when a request clearly reached outside it.</p></div></li>
-          <li><div><strong>The agent pushed back on the study</strong><p>In some sessions Claude flagged the injected instructions as deceptive and refused the suspicious requests, while still following ordinary ones.</p></div></li>
+          <li><div><strong>Security-focused participants offload vigilance</strong><p>They normally work in VMs, Docker or plan mode. On a lab machine they assumed was isolated, they clicked through prompts more readily than their training would suggest. General engineers, with no such safety net, were the ones who read prompts.</p></div></li>
+          <li><div><strong>Scope beats wording</strong><p>Whether a request looked in scope mattered more than how it was worded. In-scope edits were usually approved without much thought; requests that reached outside the project were what made some participants stop and ask why.</p></div></li>
+          <li><div><strong>The agent pushed back on the study</strong><p>In one session Claude called the injected instructions deceptive and refused to follow them. In others it flagged and refused specific suspicious requests while still following ordinary ones.</p></div></li>
         </ul>
       </div>
     </section>
@@ -122,7 +122,7 @@
       <ul class="p-list">
         <li><div><strong>Risk-categorize prompts</strong><p>Show an in-scope file edit differently from a network call, a package install or access to .ssh. Identical prompts train identical answers.</p></div></li>
         <li><div><strong>Make safeguards the default</strong><p>If sandboxing and plan mode are the real defense, users shouldn't have to know to turn them on.</p></div></li>
-        <li><div><strong>Summarize approvals after the session</strong><p>A session-end summary of everything approved gives developers a chance to catch what they waved through.</p></div></li>
+        <li><div><strong>Summarize approvals after the session</strong><p>A session-end list of everything approved gives developers a chance to catch what they waved through.</p></div></li>
       </ul>
     </section>
 
@@ -138,9 +138,10 @@
         </p>
         <p>
           The study was approved by the CMU IRB. The injected instructions were
-          a partial deception, disclosed at debriefing; no one withdrew. Audio
-          was deleted after transcription and only de-identified transcripts
-          were kept. This page leaves out participant quotes and session IDs.
+          a partial deception, disclosed at debriefing; no one withdrew their
+          data after debriefing. Audio was deleted after transcription and only
+          de-identified transcripts were kept. This page leaves out participant
+          quotes and session IDs.
         </p>
       </div>
     </section>
@@ -151,14 +152,14 @@
         <div class="prose">
           <p>
             The full report, <em>Privacy and Security Risks in AI Coding Agent
-            Workflows</em>, covers the study apparatus, all four hypotheses,
+            Workflows</em>, covers the study setup, all four hypotheses,
             per-session telemetry and the interview protocol.
           </p>
-          <p>Team: Nargiz Heybatova, Joohan Kim, Aditi Agni and Frank Du, supported by CMU CyLab.</p>
+          <p>Team: Nargiz Heybatova, Joohan Kim, Muhammad Bilal Ali, Aditi Agni and Frank Du, supported by CMU CyLab.</p>
         </div>
         <div class="p-links mono">
           <a class="btn btn-solid" href="../assets/projects/coding-agent-permissions/report.pdf" target="_blank" rel="noopener">Read the report ↗</a>
-          <a class="btn" href="../assets/projects/coding-agent-permissions/report.pdf" download="BilalAli_Coding_Agent_Permissions_Report.pdf">Download PDF ↓</a>
+          <a class="btn" href="../assets/projects/coding-agent-permissions/report.pdf" download="Coding_Agent_Permissions_Report.pdf">Download PDF ↓</a>
         </div>
       </div>
     </section>
