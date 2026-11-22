@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Raft KV Store — Bilal Ali</title>
+  <title>Raft KV Store · Bilal Ali</title>
   <meta name="description" content="A fault-tolerant key-value store in Go, replicated with the Raft consensus algorithm, plus a peer-to-peer DHT file-sharing system." />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='black'/><rect x='8' y='8' width='16' height='16' fill='white'/></svg>" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -94,7 +94,7 @@
     <section class="p-block">
       <h2><span>03</span>Consensus layer</h2>
       <ul class="p-list">
-        <li><div><strong>Leader election</strong><p>Randomized timeouts (0.5–1.5 s) avoid split votes, and nodes only vote for candidates whose log is at least as up to date as their own.</p></div></li>
+        <li><div><strong>Leader election</strong><p>Randomized timeouts (0.5 to 1.5 s) avoid split votes, and nodes only vote for candidates whose log is at least as up to date as their own.</p></div></li>
         <li><div><strong>Log replication</strong><p>Followers check the previous index and term before accepting entries and truncate any conflicting suffix. The leader backs off <code>nextIndex</code> until the logs match.</p></div></li>
         <li><div><strong>Commit rule</strong><p>The leader advances its commit index once a majority of <code>matchIndex</code> values reach an entry.</p></div></li>
         <li><div><strong>Crash recovery</strong><p>The current term, vote and log are persisted and restored when a node restarts.</p></div></li>
