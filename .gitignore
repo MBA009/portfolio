@@ -6,3 +6,6 @@ Network Centric Computing/
 temp.py
 .DS_Store
 __pycache__/
+
+# Personal Claude Code settings (not published)
+.claude/settings.local.json
