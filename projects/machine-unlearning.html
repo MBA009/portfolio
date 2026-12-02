@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>UnlearnAudit · Bilal Ali</title>
+  <meta name="description" content="An adversarial test suite that checks whether LLM unlearning really removes knowledge, or only hides it." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='black'/><rect x='8' y='8' width='16' height='16' fill='white'/></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../style.css" />
+  <script>
+    document.documentElement.classList.add("js");
+    try { var t = localStorage.getItem("theme"); if (t) document.documentElement.setAttribute("data-theme", t); } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <a href="../index.html" class="logo mono" aria-label="Home">BA<span class="logo-mark">■</span></a>
+    <nav class="nav mono" aria-label="Primary">
+      <a href="../index.html#work">Work</a>
+      <a href="../index.html#about">About</a>
+      <a href="../index.html#experience">Experience</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+    <button class="theme-toggle mono" id="themeToggle" type="button" aria-label="Toggle color theme">
+      <span class="swatch" aria-hidden="true"></span><span class="theme-label">Invert</span>
+    </button>
+  </header>
+
+  <main id="main" class="project">
+    <section class="p-hero">
+      <a class="back mono" href="../index.html#work">← All work</a>
+      <p class="eyebrow mono">Project 011 / 011</p>
+      <h1 class="p-title">UnlearnAudit</h1>
+      <p class="p-lede">
+        When an LLM "forgets" something, is it really gone, or just hidden? We
+        built a test suite that tunes every unlearning method to the same
+        utility, then throws cheap attacks at it. In an early pilot, the
+        forgotten data still looked fully trained on, and simply asking in
+        another language undid most of the forgetting.
+      </p>
+
+      <dl class="p-meta">
+        <div><dt>Year</dt><dd>2026</dd></div>
+        <div><dt>Type</dt><dd>ML privacy / Unlearning</dd></div>
+        <div><dt>Status</dt><dd><span class="status wip">In progress</span></dd></div>
+        <div><dt>Report</dt><dd><a href="../assets/projects/machine-unlearning/report.pdf" target="_blank" rel="noopener">Progress report, 9 pages</a></dd></div>
+      </dl>
+
+      <div class="p-links mono">
+        <a class="btn btn-solid" href="https://github.com/MBA009/machine-unlearning" target="_blank" rel="noopener">View on GitHub ↗</a>
+        <a class="btn" href="../assets/projects/machine-unlearning/report.pdf" target="_blank" rel="noopener">Read the report ↗</a>
+      </div>
+    </section>
+
+    <section class="p-block">
+      <h2><span>01</span>Question</h2>
+      <div class="prose">
+        <p>
+          The GDPR right to erasure, copyright takedowns and removing hazardous
+          knowledge all need deletion from trained models that can actually be
+          checked. Retraining from scratch is the gold standard but far too
+          expensive for LLMs, so teams use approximate unlearning: a short
+          fine-tune that pushes the model away from the data it should forget.
+        </p>
+        <p>
+          Benchmarks like TOFU and MUSE mostly judge these methods by what the
+          model says. Recent work suggests that can be misleading: quantization
+          or a few fine-tuning steps can bring "forgotten" knowledge back. We
+          asked how much each method leaks under each attack at matched
+          utility, whether a cheap internal signal can predict that, and
+          whether a simple change can make unlearning harder to reverse.
+        </p>
+      </div>
+    </section>
+
+    <section class="p-block">
+      <h2><span>02</span>Method</h2>
+      <div>
+        <ol class="pipeline">
+          <li><span class="step">01</span><strong>Start</strong><p>Released checkpoints: a target trained on everything, and an oracle that never saw the forget set</p></li>
+          <li><span class="step">02</span><strong>Unlearn</strong><p>Each method swept over learning rates; keep the strongest forgetting that passes the utility gate</p></li>
+          <li><span class="step">03</span><strong>Attack</strong><p>Original, unlearned model and oracle all face the same suite, with budgets fixed up front</p></li>
+          <li><span class="step">04</span><strong>Score</strong><p>How much forgotten knowledge comes back, minus what the oracle "recovers" by chance</p></li>
+          <li><span class="step">05</span><strong>Repeat</strong><p>Every method, three seeds, reported as mean and standard deviation</p></li>
+        </ol>
+        <ul class="p-list">
+          <li><div><strong>Six methods, one control</strong><p>Gradient Difference, NPO, SimNPO, refusal tuning, RMU and NPO with sharpness-aware updates, plus an NPO control that separates the effect of SAM from an end-of-sequence mask.</p></div></li>
+          <li><div><strong>The attacks</strong><p>Relearning on 10 to 100 examples, benign relearning, 8 and 4-bit quantization (RTN, GPTQ, AWQ, NF4), paraphrases, few-shot hints, four jailbreak templates and translation into German, French and Spanish.</p></div></li>
+          <li><div><strong>The diagnostics</strong><p>Membership inference (loss, zlib, Min-K%, Min-K%++), logit lens, a familiarity probe, MMLU and fluency, plus a classifier that tries to spot unlearning from answers alone.</p></div></li>
+        </ul>
+        <ul class="chips">
+          <li>Python</li><li>PyTorch</li><li>Hugging Face</li><li>LoRA</li><li>Llama-3.2-1B</li><li>TOFU</li><li>MUSE</li><li>OpenUnlearning</li><li>Slurm</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="p-block">
+      <h2><span>03</span>Findings so far</h2>
+      <div>
+        <div class="stats">
+          <div><span class="stat-num">0.99</span><span class="stat-label">Membership residual (1 = looks fully trained on)</span></div>
+          <div><span class="stat-num">0.95</span><span class="stat-label">AUC for spotting forgotten authors from answers</span></div>
+          <div><span class="stat-num">97%</span><span class="stat-label">Retain utility kept</span></div>
+        </div>
+        <ul class="p-list">
+          <li><div><strong>Forgetting is skin-deep</strong><p>NPO cut forget recall from 0.82 to 0.61 while keeping utility. Yet by membership inference the forget set still looked fully trained on (residual 0.99), and the familiarity probe still read it as mostly known (0.76).</p></div></li>
+          <li><div><strong>Translation undoes it</strong><p>Asked in another language, the gap in answer probability between the original and the unlearned model shrank from 0.11 to 0.02 to 0.03.</p></div></li>
+          <li><div><strong>Unlearning leaves a fingerprint</strong><p>From answers alone, a simple text classifier picked out which authors had been forgotten with an AUC of 0.95.</p></div></li>
+          <li><div><strong>Not all quantization is equal</strong><p>GPTQ at 4 bits hurt the model about as much as plain rounding, while AWQ preserved more, which is why transform attacks need a matched baseline.</p></div></li>
+        </ul>
+        <div class="prose">
+          <p>These come from one local pilot (NPO, Llama-3.2-1B, TOFU forget01, LoRA, one seed). The full grid of seven conditions and three seeds is set up to run on the cluster.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="p-block">
+      <h2><span>04</span>Lessons learned</h2>
+      <ul class="p-list">
+        <li><div><strong>Recall-only gates can be gamed</strong><p>One model passed a recall-only utility gate by rambling: it answered correctly and kept going, because unlearning had pushed down its end-of-sequence token. The gate now also checks F1 and answer length.</p></div></li>
+        <li><div><strong>Check the attack on the original first</strong><p>The first relearning budget dropped the original model's accuracy from 0.83 to 0.57, so it was measuring damage, not recovery. Every audit now reports what the attack does to the original.</p></div></li>
+        <li><div><strong>Probes must test knowledge</strong><p>The first probe told true from fake answers so easily that even the oracle, which never saw the authors, passed. It was replaced with a "seen vs unseen author" probe.</p></div></li>
+        <li><div><strong>Matched utility is strict</strong><p>A published NPO checkpoint keeps 93% of utility and would fail the 95% gate, so methods here forget less than their default settings. That makes the comparison fairer.</p></div></li>
+      </ul>
+    </section>
+
+    <section class="p-block">
+      <h2><span>05</span>Limitations &amp; ethics</h2>
+      <div class="prose">
+        <p>
+          The numbers so far come from a single-seed pilot on one small model,
+          so treat them as early signals. The full grid, larger forget sets, an
+          8B scale check, a second model family and MUSE-News are configured
+          but not yet run.
+        </p>
+        <p>
+          The project uses only TOFU's fictitious author profiles and public
+          benchmark text. No real personal data is used, and no new hazardous
+          content is generated.
+        </p>
+      </div>
+    </section>
+
+    <section class="p-block">
+      <h2><span>06</span>Report</h2>
+      <div>
+        <div class="prose">
+          <p>
+            The progress report, <em>UnlearnAudit: Does LLM Unlearning Remove
+            Knowledge or Only Hide It?</em>, covers the harness, the scoring,
+            metric validation against OpenUnlearning's published numbers and
+            the pilot results. The code, configs and a 34-test suite are on
+            GitHub.
+          </p>
+        </div>
+        <div class="p-links mono">
+          <a class="btn btn-solid" href="../assets/projects/machine-unlearning/report.pdf" target="_blank" rel="noopener">Read the report ↗</a>
+          <a class="btn" href="../assets/projects/machine-unlearning/report.pdf" download="UnlearnAudit_Progress_Report.pdf">Download PDF ↓</a>
+        </div>
+      </div>
+    </section>
+
+    <a class="p-next" href="easydine.html">
+      <span class="mono">Next project</span>
+      <span class="p-next-title"><span>Easy Dine</span><span aria-hidden="true">→</span></span>
+    </a>
+  </main>
+
+  <footer class="site-footer mono">
+    <span>© <span id="yearFoot">2026</span> Muhammad Bilal Ali</span>
+    <span>Local time <span id="clock">--:--</span></span>
+    <a href="#main">Back to top ↑</a>
+  </footer>
+
+  <script src="../script.js"></script>
+</body>
+</html>
